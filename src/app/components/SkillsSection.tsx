@@ -27,22 +27,22 @@ export default function SkillsSection() {
   ];
 
   return (
-    <article id="skills" className="scroll-mt-28 mx-auto px-6 py-5 lg:py-20 max-w-5xl">
+    <article id="skills" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-16 lg:py-24">
       <motion.div
-        className="text-center mb-16"
-        initial={{ opacity: 0, y: 20 }}
+        className="mb-8 text-left"
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-4xl font-bold text-foreground mb-4">{t('skills.title')}</h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+        <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">{t('skills.title')}</h2>
+        <p className="mt-4 text-2xl font-medium text-foreground sm:text-3xl">
           {t('skills.subtitle')}
         </p>
       </motion.div>
 
       <motion.div
-        className="flex flex-wrap gap-3 justify-center"
+        className="flex flex-wrap justify-start gap-2"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}

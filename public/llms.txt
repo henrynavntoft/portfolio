@@ -1,0 +1,23 @@
+# Henry Navntoft
+
+> Portfolio of Henry Navntoft, a full stack developer in Copenhagen. He builds websites and online stores, mostly with Shopify, WordPress, React, and Next.js.
+
+Henry works on his own and through GLOBUS, where he makes Shopify apps and shops. This site is a selection of that work.
+
+## Work
+
+- [ChiCura](https://chicura.dk/): Shopify shop for posters, frames, and home decor
+- [Smart Breadcrumbs](https://apps.shopify.com/smart-breadcrumbs): Shopify app for breadcrumb navigation
+- [Smart Product Accessories](https://apps.shopify.com/smart-product-accessories): Shopify app for matching accessories on the product page
+- [AppDeck](https://www.appdeck.xyz/): MRR, installs, and trials per app for Shopify partners
+- [Toptronic](https://toptronic.dk/): WordPress site for EMI shielding and thermal products
+- [Rose Holm](https://www.roseholm.dk/): WordPress site for industrial fasteners
+
+## Contact
+
+- Site: https://www.henrynavntoft.dk/
+- Email: henrylnavntoft@gmail.com
+- Phone: +45 51982345
+- [GLOBUS](https://globus-dev.com)
+- [LinkedIn](https://www.linkedin.com/in/henry-lundberg-navntoft/)
+- [GitHub](https://github.com/henrynavntoft)

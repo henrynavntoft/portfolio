@@ -1,121 +1,44 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/contexts/LanguageContext"
 
 export default function Hero() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
   const { t } = useLanguage()
 
-  useEffect(() => {
-    if (!canvasRef.current) return
-
-    const canvas = canvasRef.current
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
-
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
-
-    const particles: Particle[] = []
-    const particleCount = 80
-
-    class Particle {
-      x: number
-      y: number
-      size: number
-      speedX: number
-      speedY: number
-      opacity: number
-
-      constructor() {
-        this.x = Math.random() * canvas.width
-        this.y = Math.random() * canvas.height
-        this.size = Math.random() * 3 + 2
-        this.speedX = Math.random() * 1 - 0.5
-        this.speedY = Math.random() * 1 - 0.5
-        this.opacity = Math.random() * 0.5 + 0.2
-      }
-
-      update() {
-        this.x += this.speedX
-        this.y += this.speedY
-
-        if (this.x > canvas.width) this.x = 0
-        if (this.x < 0) this.x = canvas.width
-        if (this.y > canvas.height) this.y = 0
-        if (this.y < 0) this.y = canvas.height
-      }
-
-      draw() {
-        if (!ctx) return
-        ctx.fillStyle = `rgba(120, 147, 61, ${this.opacity})`
-        ctx.beginPath()
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
-        ctx.fill()
-      }
-    }
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle())
-    }
-
-    function animate() {
-      if (!ctx) return
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-      for (const particle of particles) {
-        particle.update()
-        particle.draw()
-      }
-
-      requestAnimationFrame(animate)
-    }
-
-    animate()
-
-    const handleResize = () => {
-      if (!canvasRef.current) return
-      canvasRef.current.width = window.innerWidth
-      canvasRef.current.height = window.innerHeight
-    }
-
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
   return (
-    <div className="relative h-screen w-full overflow-hidden">
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full bg-background" />
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-        <motion.h1
-          className="mb-6 text-foreground"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="block text-6xl font-bold tracking-tighter sm:text-7xl lg:text-8xl">
-            {t('hero.title')}
-          </span>{" "}
-          <span className="mx-auto mt-4 block max-w-xl text-balance text-lg font-semibold tracking-normal text-muted-foreground sm:text-2xl">
-            {t('hero.subtitle')}
-          </span>
-        </motion.h1>
-        <motion.div
-          className="max-w-[800px] space-y-4 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <p className="text-base text-muted-foreground/90">
-            {t('hero.description')}
-          </p>
-          <p className="text-sm text-muted-foreground/80">
-            {t('hero.specialization')}
-          </p>
-        </motion.div>
-      </div>
-    </div>
+    <section className="mx-auto grid max-w-6xl items-center gap-8 px-6 pb-6 pt-12 lg:grid-cols-2 lg:gap-16 lg:pb-8 lg:pt-20">
+      <motion.figure
+        className="overflow-hidden rounded-2xl"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <Image
+          src="/henry.jpg"
+          alt="Henry Navntoft"
+          width={1600}
+          height={1060}
+          priority
+          className="h-auto w-full object-cover"
+          sizes="(min-width: 1024px) 520px, 100vw"
+        />
+      </motion.figure>
+
+      <motion.div
+        className="text-left"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          {t("hero.subtitle")}
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          {t("hero.title")}
+        </h1>
+      </motion.div>
+    </section>
   )
-} 
+}

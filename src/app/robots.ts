@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/static/', '/gift/'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: 'https://www.henrynavntoft.dk/sitemap.xml',

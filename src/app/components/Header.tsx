@@ -41,38 +41,40 @@ export default function Header() {
 
     return (
         <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm border-b">
-            <div className="container mx-auto px-6 py-4">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mx-auto max-w-6xl px-6 py-4">
+                <div className="flex items-center gap-x-6">
                     <Link href="/" className="flex-shrink-0">
                         <div className="text-2xl font-bold text-foreground hover:opacity-90 transition-opacity">
                             HN
                         </div>
                     </Link>
-                    <nav aria-label={t("nav.navigation")} className="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:order-none sm:w-auto sm:flex-1">
-                        {pageLinks.map((item) => (
-                            <Link
-                                key={item.path}
-                                href={item.path}
-                                className="text-muted-foreground transition-colors hover:text-foreground"
-                                {...(item.path.endsWith(".pdf")
-                                    ? { target: "_blank", rel: "noopener noreferrer" }
-                                    : {})}
-                            >
-                                {item.name}
-                            </Link>
-                        ))}
-                    </nav>
 
                     <div className="ml-auto flex items-center gap-4">
                         <LanguageSelector />
                         
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <button className="">
+                                <button aria-label={t("nav.navigation")}>
                                     <Menu strokeWidth={1} size={20} />
                                 </button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-48">
+                                {pageLinks.map((item) => (
+                                    <DropdownMenuItem key={item.path} asChild>
+                                        <Link
+                                            href={item.path}
+                                            className="cursor-pointer"
+                                            {...(item.path.endsWith(".pdf")
+                                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                                : {})}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    </DropdownMenuItem>
+                                ))}
+
+                                <DropdownMenuSeparator />
+
                                 <DropdownMenuLabel className="text-xs text-muted-foreground">{t('nav.theme')}</DropdownMenuLabel>
                                 <DropdownMenuItem onClick={() => setTheme("light")} className="cursor-pointer flex items-center gap-2">
                                     <Sun className="h-4 w-4" />

@@ -7,7 +7,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: "Henry Navntoft | Full Stack Developer in Copenhagen",
-  description: "Henry Navntoft is a full stack developer in Copenhagen. He builds WordPress, Shopify, and custom websites for small businesses across Denmark.",
+  description: "Portfolio of Henry Navntoft, a full stack developer in Copenhagen. Work in Shopify, WordPress, React, and Next.js.",
   alternates: {
     canonical: "https://www.henrynavntoft.dk/",
   },
@@ -22,27 +22,44 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'ProfessionalService',
-            name: 'Henry Navntoft Web Development',
-            description: 'Full Stack Web Development Services - WordPress, Shopify, Custom Development',
-            provider: {
-              '@type': 'Person',
-              name: 'Henry Navntoft',
-              jobTitle: 'Full Stack Developer',
-            },
-            areaServed: {
-              '@type': 'Country',
-              name: 'Denmark',
-            },
-            serviceType: [
-              'WordPress Development',
-              'Shopify Development', 
-              'Custom Web Development',
-              'Website Redesign',
-              'E-commerce Development',
-              'Website Maintenance',
+            '@graph': [
+              {
+                '@type': 'ProfilePage',
+                '@id': 'https://www.henrynavntoft.dk/#profile',
+                url: 'https://www.henrynavntoft.dk/',
+                name: 'Henry Navntoft',
+                mainEntity: { '@id': 'https://www.henrynavntoft.dk/#person' },
+              },
+              {
+                '@type': 'Person',
+                '@id': 'https://www.henrynavntoft.dk/#person',
+                name: 'Henry Navntoft',
+                url: 'https://www.henrynavntoft.dk/',
+                image: 'https://www.henrynavntoft.dk/henry.jpg',
+                jobTitle: 'Full Stack Developer',
+                description:
+                  'Full stack developer in Copenhagen. Portfolio of work in Shopify, WordPress, React, and Next.js.',
+                email: 'mailto:henrylnavntoft@gmail.com',
+                telephone: '+4551982345',
+                address: {
+                  '@type': 'PostalAddress',
+                  addressLocality: 'Copenhagen',
+                  addressCountry: 'DK',
+                },
+                sameAs: [
+                  'https://globus-dev.com',
+                  'https://www.linkedin.com/in/henry-lundberg-navntoft/',
+                  'https://github.com/henrynavntoft',
+                ],
+                knowsAbout: [
+                  'Shopify',
+                  'WordPress',
+                  'React',
+                  'Next.js',
+                  'Web development',
+                ],
+              },
             ],
-            url: 'https://www.henrynavntoft.dk/',
           }),
         }}
       />

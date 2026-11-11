@@ -17,10 +17,22 @@ export default function ProjectsSection() {
       screenshot: "/chicura.png",
     },
     {
-      name: "Human Film",
-      descriptionKey: "human",
-      link: "https://human-film-l35r0ecce-henrynavntoft.vercel.app/",
-      screenshot: "/human.png",
+      name: "Smart Breadcrumbs",
+      descriptionKey: "breadcrumbs",
+      link: "https://apps.shopify.com/smart-breadcrumbs",
+      screenshot: "/smart-breadcrumbs.png",
+    },
+    {
+      name: "Smart Product Accessories",
+      descriptionKey: "accessories",
+      link: "https://apps.shopify.com/smart-product-accessories",
+      screenshot: "/smart-product-accessories.png",
+    },
+    {
+      name: "AppDeck",
+      descriptionKey: "appdeck",
+      link: "https://www.appdeck.xyz/",
+      screenshot: "/appdeck.png",
     },
     {
       name: "Toptronic",
@@ -37,16 +49,16 @@ export default function ProjectsSection() {
   ];
 
   return (
-    <article id="projects" className="scroll-mt-28 mx-auto px-6 py-10 lg:py-20 max-w-5xl">
+    <article id="projects" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-16 lg:py-24">
       <motion.div
-        className="text-center mb-16"
-        initial={{ opacity: 0, y: 20 }}
+        className="mb-10 text-left"
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-4xl font-bold text-foreground mb-4">{t('projects.title')}</h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+        <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">{t('projects.title')}</h2>
+        <p className="mt-4 text-2xl font-medium text-foreground sm:text-3xl">
           {t('projects.subtitle')}
         </p>
       </motion.div>
@@ -55,22 +67,24 @@ export default function ProjectsSection() {
         {projects.map((project, index) => (
           <motion.div
             key={index}
-            className="py-4 flex flex-col gap-2 items-start justify-between"
+            className="flex flex-col items-start gap-2 py-4 text-left"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
             viewport={{ once: true }}
           >
-            <Image
-              src={project.screenshot}
-              alt={`${project.name} screenshot`}
-              width={600}
-              height={300}
-              className="mb-4 object-cover rounded-lg hover:scale-105 transition-all duration-500"
-            />
-            <div className="pl-0 md:pl-10 flex flex-col gap-2">
+            <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-lg">
+              <Image
+                src={project.screenshot}
+                alt={`${project.name} screenshot`}
+                fill
+                sizes="(min-width: 640px) 480px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="flex w-full flex-col items-start gap-2">
               <h4 className="text-xl font-bold">{project.name}</h4>
-              <p className="mb-4 font-light max-w-[80%]">
+              <p className="mb-4 font-light text-muted-foreground">
                 {t(`projects.descriptions.${project.descriptionKey}`)}
               </p>
               <Button variant="outline" asChild> 

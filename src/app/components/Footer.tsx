@@ -20,8 +20,8 @@ export default function Footer() {
       icon: Github,
     },
     {
-      name: "HELUNA",
-      href: "https://www.heluna.xyz/",
+      name: "GLOBUS",
+      href: "https://globus-dev.com",
       icon: Globe,
     },
   ];
@@ -65,7 +65,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t bg-background pt-5 lg:pt-10">
-      <div className="container mx-auto px-6 py-8">
+      <div className="mx-auto max-w-6xl px-6 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           {/* Contact Information */}
           <div className="space-y-3">

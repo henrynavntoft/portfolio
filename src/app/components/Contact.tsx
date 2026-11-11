@@ -107,22 +107,22 @@ export default function Contact() {
   const timelineOptions = ['asap', 'week', 'month', 'quarter', 'flexible']
 
   return (
-    <section id="contact" className="scroll-mt-28 py-5 lg:py-20 bg-background">
-      <div className="container mx-auto px-6">
+    <section id="contact" className="scroll-mt-28 bg-background py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-10 text-left"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-foreground mb-4">{t('contact.title')}</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">{t('contact.title')}</h2>
+          <p className="mt-4 text-2xl font-medium text-foreground sm:text-3xl">
             {t('contact.subtitle')}
           </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
+        <div>
           <motion.div
             className="bg-muted/30 p-8 rounded-2xl border border-border/50"
             initial={{ opacity: 0, y: 50 }}
