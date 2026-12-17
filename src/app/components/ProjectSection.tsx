@@ -13,7 +13,7 @@ export default function ProjectsSection() {
     {
       name: "Caroline Vang",
       descriptionKey: "carolinevang",
-      link: "https://carolinevang.dk",
+      link: "https://www.carolinevang.com/",
       screenshot: "/carolinevang.png",
     },
     {
