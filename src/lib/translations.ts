@@ -98,6 +98,10 @@ export const translations = {
       subtitle: "A selection of recent work.",
       viewProject: "View Project",
       descriptions: {
+        carolinevang:
+          "A site I migrated for Caroline Vang, from Readymag to Next.js and Supabase. The backend was built as part of the same project.",
+        innerstudio:
+          "A WordPress site I migrated for Inner Studio, who offer psychotherapy and dream groups. The site moved from Divi to Elementor.",
         chicura:
           "A Shopify shop I built for ChiCura, a Danish store for posters, frames, and home decor. The store covers the catalog, the product pages, and the checkout flow.",
         breadcrumbs:
@@ -223,6 +227,10 @@ export const translations = {
       subtitle: "Et udvalg af nyere arbejde.",
       viewProject: "Se projekt",
       descriptions: {
+        carolinevang:
+          "Et site jeg har flyttet for Caroline Vang, fra Readymag til Next.js og Supabase. Backenden blev bygget som en del af samme projekt.",
+        innerstudio:
+          "Et WordPress-site jeg har flyttet for Inner Studio, som tilbyder psykoterapi og drømmegrupper. Sitet er flyttet fra Divi til Elementor.",
         chicura:
           "En Shopify-shop jeg har bygget til ChiCura, som sælger plakater, rammer og bolig. Shoppen dækker kataloget, produktsiderne og vejen til checkout.",
         breadcrumbs:

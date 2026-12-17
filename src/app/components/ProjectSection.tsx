@@ -11,6 +11,18 @@ export default function ProjectsSection() {
   
   const projects = [
     {
+      name: "Caroline Vang",
+      descriptionKey: "carolinevang",
+      link: "https://carolinevang.dk",
+      screenshot: "/carolinevang.png",
+    },
+    {
+      name: "Inner Studio",
+      descriptionKey: "innerstudio",
+      link: "https://innerstudio.dk",
+      screenshot: "/innerstudio.png",
+    },
+    {
       name: "ChiCura",
       descriptionKey: "chicura",
       link: "https://chicura.dk/",
