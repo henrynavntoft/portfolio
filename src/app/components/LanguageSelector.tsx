@@ -24,13 +24,13 @@ export default function LanguageSelector() {
           onClick={() => setLanguage('en')}
           className="cursor-pointer"
         >
-          🇺🇸 English
+          English
         </DropdownMenuItem>
         <DropdownMenuItem 
           onClick={() => setLanguage('da')}
           className="cursor-pointer"
         >
-          🇩🇰 Dansk
+          Dansk
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ProjectsSection() {
@@ -61,31 +59,13 @@ export default function ProjectsSection() {
   ];
 
   return (
-    <article id="projects" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-16 lg:py-24">
-      <motion.div
-        className="mb-10 text-left"
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">{t('projects.title')}</h2>
-        <p className="mt-4 text-2xl font-medium text-foreground sm:text-3xl">
-          {t('projects.subtitle')}
-        </p>
-      </motion.div>
+    <section id="projects" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-12">
+      <h2 className="mb-8 text-2xl font-semibold text-foreground">{t('projects.title')}</h2>
 
       <div className="grid sm:grid-cols-2 grid-cols-1 gap-8">
         {projects.map((project, index) => (
-          <motion.div
-            key={index}
-            className="flex flex-col items-start gap-2 py-4 text-left"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            viewport={{ once: true }}
-          >
-            <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-lg">
+          <div key={index} className="flex flex-col items-start gap-2 py-4 text-left">
+            <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-sm">
               <Image
                 src={project.screenshot}
                 alt={`${project.name} screenshot`}
@@ -95,19 +75,17 @@ export default function ProjectsSection() {
               />
             </div>
             <div className="flex w-full flex-col items-start gap-2">
-              <h4 className="text-xl font-bold">{project.name}</h4>
-              <p className="mb-4 font-light text-muted-foreground">
+              <h3 className="text-xl font-semibold">{project.name}</h3>
+              <p className="text-muted-foreground">
                 {t(`projects.descriptions.${project.descriptionKey}`)}
               </p>
-              <Button variant="outline" asChild> 
-                <Link href={project.link} target="_blank">
-                  {t('projects.viewProject')}
-                </Link>
-              </Button>
+              <Link href={project.link} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">
+                {t('projects.viewProject')}
+              </Link>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </article>
+    </section>
   );
 }

@@ -35,7 +35,6 @@ export default function Home() {
                 '@id': 'https://www.henrynavntoft.dk/#person',
                 name: 'Henry Navntoft',
                 url: 'https://www.henrynavntoft.dk/',
-                image: 'https://www.henrynavntoft.dk/henry.jpg',
                 jobTitle: 'Full Stack Developer',
                 description:
                   'Full stack developer in Copenhagen. Portfolio of work in Shopify, WordPress, React, and Next.js.',

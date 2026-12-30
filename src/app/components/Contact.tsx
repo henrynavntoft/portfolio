@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Send, CheckCircle, Briefcase, DollarSign, Calendar, FileText } from "lucide-react"
+import { Send, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -109,29 +109,15 @@ export default function Contact() {
   const timelineOptions = ['asap', 'week', 'month', 'quarter', 'flexible']
 
   return (
-    <section id="contact" className="scroll-mt-28 bg-background py-16 lg:py-24">
+    <section id="contact" className="scroll-mt-28 bg-background py-12">
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          className="mb-10 text-left"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">{t('contact.title')}</h2>
-          <p className="mt-4 text-2xl font-medium text-foreground sm:text-3xl">
-            {t('contact.subtitle')}
-          </p>
-        </motion.div>
+        <div className="mb-8">
+          <h2 className="text-2xl font-semibold text-foreground">{t('contact.title')}</h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">{t('contact.subtitle')}</p>
+        </div>
 
         <div>
-          <motion.div
-            className="bg-muted/30 p-8 rounded-2xl border border-border/50"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
+          <div className="max-w-3xl">
             {isSubmitted ? (
               <motion.div
                 className="text-center py-12"
@@ -150,7 +136,6 @@ export default function Contact() {
                 {/* Smart Project Form Section */}
                 <div className="space-y-6">
                   <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                    <Briefcase className="w-5 h-5" />
                     {t('contact.projectDetails')}
                   </h3>
                   
@@ -158,7 +143,6 @@ export default function Contact() {
                     {/* Project Type Selector */}
                     <div className="space-y-2">
                       <Label htmlFor="projectType" className="flex items-center gap-2">
-                        <FileText className="w-4 h-4" />
                         {t('contact.projectType')}
                       </Label>
                       <DropdownMenu>
@@ -188,7 +172,6 @@ export default function Contact() {
                     {/* Budget Range Selector */}
                     <div className="space-y-2">
                       <Label htmlFor="budget" className="flex items-center gap-2">
-                        <DollarSign className="w-4 h-4" />
                         {t('contact.budget')}
                       </Label>
                       <DropdownMenu>
@@ -218,7 +201,6 @@ export default function Contact() {
                     {/* Timeline Selector */}
                     <div className="space-y-2">
                       <Label htmlFor="timeline" className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4" />
                         {t('contact.timeline')}
                       </Label>
                       <DropdownMenu>
@@ -249,13 +231,12 @@ export default function Contact() {
                   {/* Auto-generated Project Brief */}
                   {projectBrief && (
                     <motion.div
-                      className="p-4 bg-primary/10 rounded-lg border border-border/50"
+                      className="border-l-2 border-primary pl-4"
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       transition={{ duration: 0.3 }}
                     >
                       <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
-                        <FileText className="w-4 h-4" />
                         {t('contact.projectBrief')}
                       </h4>
                       <pre className="text-sm text-muted-foreground whitespace-pre-wrap font-sans">
@@ -353,7 +334,7 @@ export default function Contact() {
                 </Button>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function Custom404() {
   return (
-    <section className="relative h-[80vh] w-full flex flex-col items-center justify-center">
+    <section className="relative h-[80svh] w-full flex flex-col items-center justify-center">
       <h1 className="">ERROR</h1>
       <h3 className="mb-4">404</h3>
       <div className="flex items-center">

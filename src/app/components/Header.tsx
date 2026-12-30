@@ -40,7 +40,7 @@ export default function Header() {
     ];
 
     return (
-        <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm border-b">
+        <header className="sticky top-0 z-50 w-full bg-background">
             <div className="mx-auto max-w-6xl px-6 py-4">
                 <div className="flex items-center gap-x-6">
                     <Link href="/" className="flex-shrink-0">

@@ -2,8 +2,8 @@ export const translations = {
   en: {
     // Hero section
     hero: {
-      title: "HENRY NAVNTOFT",
-      subtitle: "Full Stack Developer",
+      title: "Henry Navntoft",
+      subtitle: "Full stack developer in Copenhagen",
       description: "I build websites and online stores.",
       specialization:
         "Mostly Shopify, WordPress, and my own work in React and Next.js.",
@@ -131,8 +131,8 @@ export const translations = {
   da: {
     // Hero section
     hero: {
-      title: "HENRY NAVNTOFT",
-      subtitle: "Full stack-udvikler",
+      title: "Henry Navntoft",
+      subtitle: "Full stack-udvikler i København",
       description: "Jeg bygger websites og webshops.",
       specialization:
         "Mest Shopify, WordPress og egne ting i React og Next.js.",
