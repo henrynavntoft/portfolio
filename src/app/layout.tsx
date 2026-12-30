@@ -8,6 +8,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ReactNode } from "react";
 import { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 
 const siteUrl = "https://www.henrynavntoft.dk";
 
@@ -117,6 +118,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <main>{children}</main>
           <Footer />
           <Analytics />
+          <GoogleAnalytics />
         </Providers>
         <SpeedInsights />
       </body>
