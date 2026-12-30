@@ -69,17 +69,17 @@ export async function POST(request: NextRequest) {
       to: ['henrylnavntoft@gmail.com'],
       subject: `[henrynavntoft.dk] ${subject.replace(/[\r\n]+/g, ' ')}`,
       html: `
-        <div style="background-color:#EAE9E7;padding:32px 16px;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#201E1F;">
+        <div style="background-color:#D8C9A6;padding:32px 16px;font-family:'EB Garamond',Garamond,Georgia,serif;color:#24572B;">
           <div style="max-width:560px;margin:0 auto;">
             <p style="margin:0 0 32px;font-size:22px;font-weight:700;">HN</p>
-            <h1 style="margin:0 0 8px;font-size:24px;line-height:1.3;font-weight:600;">${safe.subject}</h1>
-            <p style="margin:0 0 24px;font-size:15px;color:#78716F;">New message from the contact form on henrynavntoft.dk</p>
+            <h1 style="font-family:Helvetica,Arial,sans-serif;letter-spacing:-0.02em;margin:0 0 8px;font-size:24px;line-height:1.3;font-weight:600;">${safe.subject}</h1>
+            <p style="margin:0 0 24px;font-size:15px;color:#24572B;">New message from the contact form on henrynavntoft.dk</p>
             <p style="margin:0;font-size:15px;line-height:1.6;"><strong>${safe.name}</strong><br>
-              <a href="mailto:${safe.email}" style="color:#201E1F;text-decoration:underline;">${safe.email}</a></p>
+              <a href="mailto:${safe.email}" style="color:#24572B;text-decoration:underline;">${safe.email}</a></p>
             <p style="margin:24px 0 0;font-size:16px;line-height:1.7;word-break:break-word;">${safe.message}</p>
-            <p style="margin:32px 0 0;padding-top:16px;border-top:1px solid #DCDAD6;font-size:13px;line-height:1.6;color:#78716F;">
+            <p style="margin:32px 0 0;padding-top:16px;border-top:1px solid #24572B;font-size:13px;line-height:1.6;color:#24572B;">
               Reply to this email to answer ${safe.name}.<br>
-              Sent from <a href="https://www.henrynavntoft.dk" style="color:#78933D;">henrynavntoft.dk</a>
+              Sent from <a href="https://www.henrynavntoft.dk" style="color:#24572B;">henrynavntoft.dk</a>
             </p>
           </div>
         </div>

@@ -10,7 +10,7 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-12">
       <h2 className="text-2xl font-semibold text-foreground">{t('skills.title')}</h2>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">{skills}</p>
+      <p className="mt-4 max-w-2xl text-xl leading-8 text-muted-foreground">{skills}</p>
     </section>
   );
 }

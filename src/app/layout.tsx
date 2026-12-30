@@ -1,6 +1,6 @@
 import "./globals.css";
 import { Providers } from "./providers";
-import { Inter } from "next/font/google";
+import { Inter, EB_Garamond } from "next/font/google";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -79,6 +79,13 @@ export const metadata: Metadata = {
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
+  variable: "--font-sans",
+});
+
+const serif = EB_Garamond({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif",
 });
 
 interface RootLayoutProps {
@@ -87,7 +94,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={inter.className} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" />
         <link
@@ -108,9 +115,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
           href="/favicon-16x16.png"
         />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#78933D" />
+        <meta name="theme-color" content="#24572B" />
       </head>
-      <body>
+      <body className="font-serif">
         <Providers>
           <Header />
           <main>{children}</main>
