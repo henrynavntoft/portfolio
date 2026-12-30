@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const socialLinks = [
     {
@@ -112,6 +112,9 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground">
               © {currentYear} Henry Navntoft
             </p>
+            <Link href="/privacy" className="text-xs text-muted-foreground underline hover:text-primary">
+              {language === "en" ? "Privacy" : "Privatliv"}
+            </Link>
             <p className="text-xs text-muted-foreground/80 mt-1">
               {t('footer.allRightsReserved')}
             </p>

@@ -3,7 +3,6 @@ import { Providers } from "./providers";
 import { Inter } from "next/font/google";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import LanguageLoaderWrapper from "./components/LanguageLoaderWrapper";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ReactNode } from "react";
 import { Metadata } from "next";
@@ -113,7 +112,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body>
         <Providers>
-          <LanguageLoaderWrapper />
           <Header />
           <main>{children}</main>
           <Footer />

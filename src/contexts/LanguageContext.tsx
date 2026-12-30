@@ -7,7 +7,6 @@ interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
-  isLoading: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -26,7 +25,6 @@ interface LanguageProviderProps {
 
 export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   const [language, setLanguage] = useState<Language>('en');
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     // Get language from localStorage or default to 'en'
@@ -36,17 +34,13 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const handleSetLanguage = (lang: Language) => {
-    if (lang === language) return; // Don't show loader if same language
-    
-    setIsLoading(true);
-    
-    // Show loader for 0.5 seconds
-    setTimeout(() => {
-      setLanguage(lang);
-      localStorage.setItem('language', lang);
-      setIsLoading(false);
-    }, 500);
+    setLanguage(lang);
+    localStorage.setItem('language', lang);
   };
 
   // Translation function
@@ -64,8 +58,7 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   const value = {
     language,
     setLanguage: handleSetLanguage,
-    t,
-    isLoading
+    t
   };
 
   return (

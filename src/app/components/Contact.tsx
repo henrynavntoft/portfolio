@@ -28,6 +28,7 @@ export default function Contact() {
     timeline: "",
   })
   const [projectBrief, setProjectBrief] = useState("")
+  const [website, setWebsite] = useState("")
   const { t } = useLanguage()
 
   // Generate project brief automatically
@@ -78,6 +79,7 @@ export default function Contact() {
           email: formData.email,
           subject: formData.subject,
           message: fullMessage,
+          website,
         }),
       })
       
@@ -265,6 +267,16 @@ export default function Contact() {
 
                 {/* Traditional Contact Form Fields */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <div className="space-y-2">
                     <Label htmlFor="name">{t('contact.name')}</Label>
                     <Input
